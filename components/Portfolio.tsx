@@ -94,6 +94,8 @@ export default function Portfolio() {
   useEffect(() => {
     const simpan = localStorage.getItem('bahasa-beatrice')
     if (simpan === 'en' || simpan === 'id') setLang(simpan)
+    const q = new URLSearchParams(window.location.search).get('lang')
+    if (q === 'en' || q === 'id') setLang(q)
   }, [])
   useEffect(() => { document.documentElement.lang = lang }, [lang])
   useEffect(() => { const r = requestAnimationFrame(() => requestAnimationFrame(() => setSiap(true))); return () => cancelAnimationFrame(r) }, [])
@@ -161,7 +163,10 @@ export default function Portfolio() {
   }, [])
 
   const ke = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-  const unduhCv = () => { const a = document.createElement('a'); a.href = d.profile.cv; a.download = 'CV_Beatrice_Florensia_Layen.pdf'; document.body.appendChild(a); a.click(); a.remove() }
+  const unduh = (href: string, nama: string) => { const a = document.createElement('a'); a.href = href; a.download = nama; document.body.appendChild(a); a.click(); a.remove() }
+  const berkasPdf = `${d.profile.pdfFile}_${lang.toUpperCase()}.pdf`
+  const unduhCv = () => unduh(d.profile.cv, 'CV_Beatrice_Florensia_Layen.pdf')
+  const unduhPdf = () => unduh(berkasPdf, `Portofolio_Beatrice_Florensia_Layen_${lang.toUpperCase()}.pdf`)
 
   return (
     <main ref={akar}>
@@ -172,14 +177,14 @@ export default function Portfolio() {
             <a key={id} href={`#${id}`} className={aktif === id ? 'aktif' : ''} onClick={(e) => { e.preventDefault(); setBuka(false); ke(id) }}>{t(v)}</a>
           ))}
           <a href={d.profile.cv} download="CV_Beatrice_Florensia_Layen.pdf" className="tautan-cv">{t(d.ui.cv)}</a>
-          <a href="#cetak" className="tautan-cv" onClick={(e) => { e.preventDefault(); setBuka(false); window.print() }}>{t(d.ui.pdf)}</a>
+          <a href={berkasPdf} download={`Portofolio_Beatrice_Florensia_Layen_${lang.toUpperCase()}.pdf`} className="tautan-cv">{t(d.ui.pdf)}</a>
         </div>
         <div className="menu-alat">
           <button type="button" className="tombol-menu" aria-expanded={buka} onClick={() => setBuka(!buka)}>Menu</button>
           <button type="button" className={lang === 'id' ? 'on' : ''} onClick={() => ganti('id')} aria-pressed={lang === 'id'}>ID</button>
           <button type="button" className={lang === 'en' ? 'on' : ''} onClick={() => ganti('en')} aria-pressed={lang === 'en'}>EN</button>
           <button type="button" className="pdf cv" onClick={unduhCv}>{t(d.ui.cv)}</button>
-          <button type="button" className="pdf" onClick={() => window.print()}>{t(d.ui.pdf)}</button>
+          <button type="button" className="pdf" onClick={unduhPdf}>{t(d.ui.pdf)}</button>
         </div>
       </nav>
 

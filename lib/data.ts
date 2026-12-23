@@ -13,6 +13,7 @@ export const profile = {
   phone: '+62 822-5485-2584',
   phoneLink: '6282254852584',
   linkedin: 'https://www.linkedin.com/in/beatrice-florensia-layen-69511044a',
+  pdfFile: '/Portofolio_Beatrice_Florensia_Layen',
   cv: '/CV_Beatrice_Florensia_Layen.pdf',
   city: 'Kutai Kartanegara, Kalimantan Timur',
   potret: 'profile.png' as string | null,
