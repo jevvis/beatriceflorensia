@@ -172,6 +172,7 @@ export default function Portfolio() {
             <a key={id} href={`#${id}`} className={aktif === id ? 'aktif' : ''} onClick={(e) => { e.preventDefault(); setBuka(false); ke(id) }}>{t(v)}</a>
           ))}
           <a href={d.profile.cv} download="CV_Beatrice_Florensia_Layen.pdf" className="tautan-cv">{t(d.ui.cv)}</a>
+          <a href="#cetak" className="tautan-cv" onClick={(e) => { e.preventDefault(); setBuka(false); window.print() }}>{t(d.ui.pdf)}</a>
         </div>
         <div className="menu-alat">
           <button type="button" className="tombol-menu" aria-expanded={buka} onClick={() => setBuka(!buka)}>Menu</button>
