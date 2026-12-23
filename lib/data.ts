@@ -50,7 +50,8 @@ export const ui = {
   contactTitle: l('Hubungi Saya :', 'Contact Me :'),
   thanks: l('TERIMA KASIH', 'THANK YOU'),
   thanksNote: l('Terima kasih sudah meluangkan waktu melihat portofolio ini.', 'Thank you for taking the time to view this portfolio.'),
-  pdf: l('Unduh CV', 'Download CV'),
+  pdf: l('Unduh PDF', 'Download PDF'),
+  cv: l('Unduh CV', 'Download CV'),
   gpa: l('IPK', 'GPA'),
   roleIcon: l('Ikon instansi', 'Organization icon'),
 }

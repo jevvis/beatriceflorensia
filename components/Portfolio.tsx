@@ -161,6 +161,7 @@ export default function Portfolio() {
   }, [])
 
   const ke = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  const unduhCv = () => { const a = document.createElement('a'); a.href = d.profile.cv; a.download = 'CV_Beatrice_Florensia_Layen.pdf'; document.body.appendChild(a); a.click(); a.remove() }
 
   return (
     <main ref={akar}>
@@ -170,12 +171,14 @@ export default function Portfolio() {
           {d.ui.nav.map(([id, v]) => (
             <a key={id} href={`#${id}`} className={aktif === id ? 'aktif' : ''} onClick={(e) => { e.preventDefault(); setBuka(false); ke(id) }}>{t(v)}</a>
           ))}
+          <a href={d.profile.cv} download="CV_Beatrice_Florensia_Layen.pdf" className="tautan-cv">{t(d.ui.cv)}</a>
         </div>
         <div className="menu-alat">
           <button type="button" className="tombol-menu" aria-expanded={buka} onClick={() => setBuka(!buka)}>Menu</button>
           <button type="button" className={lang === 'id' ? 'on' : ''} onClick={() => ganti('id')} aria-pressed={lang === 'id'}>ID</button>
           <button type="button" className={lang === 'en' ? 'on' : ''} onClick={() => ganti('en')} aria-pressed={lang === 'en'}>EN</button>
-          <button type="button" className="pdf" onClick={() => { const a = document.createElement('a'); a.href = d.profile.cv; a.download = 'CV_Beatrice_Florensia_Layen.pdf'; document.body.appendChild(a); a.click(); a.remove() }}>{t(d.ui.pdf)}</button>
+          <button type="button" className="pdf cv" onClick={unduhCv}>{t(d.ui.cv)}</button>
+          <button type="button" className="pdf" onClick={() => window.print()}>{t(d.ui.pdf)}</button>
         </div>
       </nav>
 
