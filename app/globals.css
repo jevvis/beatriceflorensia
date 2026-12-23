@@ -398,3 +398,42 @@ a.pil.krem:hover { transform: translateY(-3px) scale(1.04); transition-delay: 0s
   main > section:last-of-type { break-after: auto; }
   .pembatas.akhir { margin-top: 30px; }
 }
+
+/* ---------- kata pada judul raksasa: jaga spasi antarkata ---------- */
+.pecah .kata:not(:last-child) { margin-right: 0.26em; }
+
+/* ---------- foto tidak boleh melebihi tinggi kolase (dulu menimpa kartu di bawahnya) ---------- */
+.kolase { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+.kolase.solo, .kolase.duo { grid-template-rows: minmax(0, 1fr); }
+.kolase img { min-height: 0; min-width: 0; }
+
+/* ---------- pembungkus halaman PDF: di layar tidak membentuk kotak ---------- */
+.halaman { display: contents; }
+.halaman:not(:last-child) .slide-isi { margin-bottom: clamp(40px, 8vh, 90px); }
+.halaman > .isi { transform: scale(calc(1 - var(--fade, 0) * 0.06)); opacity: calc(1 - var(--fade, 0) * 0.55); transform-origin: 50% 100%; }
+
+/* =====================================================================
+   CETAK: satu .halaman = satu lembar 1280x720, isi di tengah
+   ===================================================================== */
+@media print {
+  .slide { display: flex; flex-direction: column; justify-content: center; height: 720px; min-height: 0; padding: 0 48px; border: 0; overflow: hidden; }
+  .slide:has(.halaman) { display: block; height: auto; padding: 0; overflow: visible; break-after: auto; }
+  .sampul { justify-content: flex-end; padding-bottom: 28px; }
+  .slide > .isi { width: 100%; max-width: 1180px; }
+  .halaman { display: flex; flex-direction: column; justify-content: center; height: 720px; padding: 0 48px; overflow: hidden; break-after: page; break-inside: avoid; }
+  .halaman > .isi { width: 100%; max-width: 1180px; transform: none; opacity: 1; }
+  .halaman > .pembatas { margin: 0 auto 26px; padding-top: 0; }
+  .halaman > .pembatas .raksasa { font-size: 84px; }
+  .halaman .slide-isi { margin: 0 !important; gap: 22px; align-items: center; }
+  .halaman .slide-isi.tanpa-foto { grid-template-columns: minmax(0, 900px); justify-content: center; }
+  .halaman .kolase { height: 420px; }
+  .halaman > .pembatas + .isi .kolase { height: 390px; }
+  .halaman .kolase { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); overflow: visible; }
+  .halaman .kolase.solo, .halaman .kolase.duo { grid-template-rows: minmax(0, 1fr); }
+  .halaman .kolase img { min-height: 0; min-width: 0; height: 100%; }
+  .galeri-sertifikat, .slide:has(.halaman) > .galeri-sertifikat { height: 720px; margin: 0 auto; padding: 0 48px; max-width: 1280px; align-content: center; break-inside: avoid; }
+  .keping { display: none; }
+  /* bayangan memaksa Chrome membuat gambar raksasa: matikan agar berkas kecil dan warna kartu utuh */
+  .slide, .slide * { box-shadow: none !important; text-shadow: none !important; }
+  .potret, .potret-2, .raksasa { filter: none !important; }
+}

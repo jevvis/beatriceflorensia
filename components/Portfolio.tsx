@@ -243,27 +243,33 @@ export default function Portfolio() {
 
       {/* 4. PENGALAMAN */}
       <section id="pengalaman" className="slide">
-        <Judul pil={<><span className="pil taupe">{d.profile.name}</span><span className="pil krem">{t(d.ui.start)} <Panah /></span></>}>{t(d.ui.expTitle)}</Judul>
-        <div className="isi">
-          {d.experience.map((it, i) => <Kartu key={it.org} it={it} t={t} label={t(d.ui.expLabel)} balik={i % 2 === 1} />)}
-        </div>
+        {d.experience.map((it, i) => (
+          <div key={it.org} className="halaman">
+            {i === 0 && <Judul pil={<><span className="pil taupe">{d.profile.name}</span><span className="pil krem">{t(d.ui.start)} <Panah /></span></>}>{t(d.ui.expTitle)}</Judul>}
+            <div className="isi"><Kartu it={it} t={t} label={t(d.ui.expLabel)} balik={i % 2 === 1} /></div>
+          </div>
+        ))}
       </section>
 
       {/* 5. ORGANISASI */}
       <section id="organisasi" className="slide">
         <Kepingan className="p4" />
-        <Judul pil={<><span className="pil taupe">{d.profile.name}</span><span className="pil krem">{t(d.ui.start)} <Panah /></span></>}>{t(d.ui.orgTitle)}</Judul>
-        <div className="isi">
-          {d.organization.map((it, i) => <Kartu key={it.org + i} it={it} t={t} label={t(d.ui.orgLabel)} balik={i % 2 === 1} />)}
-        </div>
+        {d.organization.map((it, i) => (
+          <div key={it.org + i} className="halaman">
+            {i === 0 && <Judul pil={<><span className="pil taupe">{d.profile.name}</span><span className="pil krem">{t(d.ui.start)} <Panah /></span></>}>{t(d.ui.orgTitle)}</Judul>}
+            <div className="isi"><Kartu it={it} t={t} label={t(d.ui.orgLabel)} balik={i % 2 === 1} /></div>
+          </div>
+        ))}
       </section>
 
       {/* 6. SERTIFIKASI */}
       <section id="sertifikasi" className="slide">
-        <Judul pil={<><span className="pil taupe">{d.profile.name}</span><span className="pil krem">{t(d.ui.start)} <Panah /></span></>}>{t(d.ui.certTitle)}</Judul>
-        <div className="isi">
-          {d.certifications.map((it, i) => <Kartu key={it.role.id} it={it} t={t} label={t(d.ui.certLabel)} balik={i % 2 === 1} kontribusi={d.ui.certContrib} />)}
-        </div>
+        {d.certifications.map((it, i) => (
+          <div key={it.role.id} className="halaman">
+            {i === 0 && <Judul pil={<><span className="pil taupe">{d.profile.name}</span><span className="pil krem">{t(d.ui.start)} <Panah /></span></>}>{t(d.ui.certTitle)}</Judul>}
+            <div className="isi"><Kartu it={it} t={t} label={t(d.ui.certLabel)} balik={i % 2 === 1} kontribusi={d.ui.certContrib} /></div>
+          </div>
+        ))}
         <div className="isi prestasi galeri-sertifikat">
           {d.certificates.map((a, i) => (
             <figure key={a.img} className="sertifikat muncul miring" style={tunda((i % 3) * 140)}>
